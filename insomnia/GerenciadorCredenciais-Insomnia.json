@@ -1,0 +1,439 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_source": "insomnia.desktop.app:v8.6.1",
+  "resources": [
+    {
+      "_id": "wrk_gerenciador",
+      "_type": "workspace",
+      "parentId": null,
+      "name": "Gerenciador de Credenciais",
+      "description": "CRUDs de Usuario, Servico e Credencial",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "parentId": "wrk_gerenciador",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:8081"
+      }
+    },
+    {
+      "_id": "fld_usuario",
+      "_type": "request_group",
+      "parentId": "wrk_gerenciador",
+      "name": "1. Usuário",
+      "metaSortKey": 1
+    },
+    {
+      "_id": "req_01",
+      "_type": "request",
+      "parentId": "fld_usuario",
+      "name": "Cadastrar usuário",
+      "method": "POST",
+      "url": "{{ _.base_url }}/usuario",
+      "metaSortKey": 1,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Maria Silva\",\n  \"email\": \"maria@email.com\",\n  \"senha\": \"Senha12345\"\n}"
+      }
+    },
+    {
+      "_id": "req_02",
+      "_type": "request",
+      "parentId": "fld_usuario",
+      "name": "Listar usuários",
+      "method": "GET",
+      "url": "{{ _.base_url }}/usuario",
+      "metaSortKey": 2,
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "body": {}
+    },
+    {
+      "_id": "req_03",
+      "_type": "request",
+      "parentId": "fld_usuario",
+      "name": "Consultar usuário por id",
+      "method": "GET",
+      "url": "{{ _.base_url }}/usuario/1",
+      "metaSortKey": 3,
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "body": {}
+    },
+    {
+      "_id": "req_04",
+      "_type": "request",
+      "parentId": "fld_usuario",
+      "name": "Editar usuário",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/usuario/1",
+      "metaSortKey": 4,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Maria S. Souza\",\n  \"email\": \"maria.souza@email.com\"\n}"
+      }
+    },
+    {
+      "_id": "req_05",
+      "_type": "request",
+      "parentId": "fld_usuario",
+      "name": "Excluir usuário",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/usuario/1",
+      "metaSortKey": 5,
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "body": {}
+    },
+    {
+      "_id": "fld_servico",
+      "_type": "request_group",
+      "parentId": "wrk_gerenciador",
+      "name": "2. Serviço",
+      "metaSortKey": 2
+    },
+    {
+      "_id": "req_06",
+      "_type": "request",
+      "parentId": "fld_servico",
+      "name": "Cadastrar serviço",
+      "method": "POST",
+      "url": "{{ _.base_url }}/servico",
+      "metaSortKey": 6,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"GitHub\",\n  \"dominioPrincipal\": \"github.com\",\n  \"urlPrincipal\": \"https://github.com/login\",\n  \"descricao\": \"Hospedagem de código\"\n}"
+      }
+    },
+    {
+      "_id": "req_07",
+      "_type": "request",
+      "parentId": "fld_servico",
+      "name": "Listar serviços",
+      "method": "GET",
+      "url": "{{ _.base_url }}/servico",
+      "metaSortKey": 7,
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "body": {}
+    },
+    {
+      "_id": "req_08",
+      "_type": "request",
+      "parentId": "fld_servico",
+      "name": "Consultar serviço por id",
+      "method": "GET",
+      "url": "{{ _.base_url }}/servico/1",
+      "metaSortKey": 8,
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "body": {}
+    },
+    {
+      "_id": "req_09",
+      "_type": "request",
+      "parentId": "fld_servico",
+      "name": "Editar serviço",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/servico/1",
+      "metaSortKey": 9,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"descricao\": \"Repositórios Git\"\n}"
+      }
+    },
+    {
+      "_id": "req_10",
+      "_type": "request",
+      "parentId": "fld_servico",
+      "name": "Excluir serviço",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/servico/1",
+      "metaSortKey": 10,
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "body": {}
+    },
+    {
+      "_id": "fld_credencial",
+      "_type": "request_group",
+      "parentId": "wrk_gerenciador",
+      "name": "3. Credencial",
+      "metaSortKey": 3
+    },
+    {
+      "_id": "req_11",
+      "_type": "request",
+      "parentId": "fld_credencial",
+      "name": "Cadastrar credencial",
+      "method": "POST",
+      "url": "{{ _.base_url }}/credencial",
+      "metaSortKey": 11,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"idUsuario\": 1,\n  \"idServico\": 1,\n  \"titulo\": \"GitHub pessoal\",\n  \"login\": \"maria@email.com\",\n  \"senha\": \"minhaSenha123\",\n  \"observacao\": \"Conta pessoal\",\n  \"favorita\": true\n}"
+      }
+    },
+    {
+      "_id": "req_12",
+      "_type": "request",
+      "parentId": "fld_credencial",
+      "name": "Listar credenciais",
+      "method": "GET",
+      "url": "{{ _.base_url }}/credencial",
+      "metaSortKey": 12,
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "body": {}
+    },
+    {
+      "_id": "req_13",
+      "_type": "request",
+      "parentId": "fld_credencial",
+      "name": "Consultar credencial por id",
+      "method": "GET",
+      "url": "{{ _.base_url }}/credencial/1",
+      "metaSortKey": 13,
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "body": {}
+    },
+    {
+      "_id": "req_14",
+      "_type": "request",
+      "parentId": "fld_credencial",
+      "name": "Editar credencial",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/credencial/1",
+      "metaSortKey": 14,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"titulo\": \"GitHub trabalho\",\n  \"senha\": \"novaSenha456\",\n  \"favorita\": false\n}"
+      }
+    },
+    {
+      "_id": "req_15",
+      "_type": "request",
+      "parentId": "fld_credencial",
+      "name": "Excluir credencial",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/credencial/1",
+      "metaSortKey": 15,
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "body": {}
+    },
+    {
+      "_id": "fld_erros",
+      "_type": "request_group",
+      "parentId": "wrk_gerenciador",
+      "name": "4. Testes de validação (erros esperados)",
+      "metaSortKey": 4
+    },
+    {
+      "_id": "req_16",
+      "_type": "request",
+      "parentId": "fld_erros",
+      "name": "400 - Usuário com campos inválidos",
+      "method": "POST",
+      "url": "{{ _.base_url }}/usuario",
+      "metaSortKey": 16,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"M\",\n  \"email\": \"nao-e-email\",\n  \"senha\": \"curta\"\n}"
+      }
+    },
+    {
+      "_id": "req_17",
+      "_type": "request",
+      "parentId": "fld_erros",
+      "name": "500 - Usuário com email repetido",
+      "method": "POST",
+      "url": "{{ _.base_url }}/usuario",
+      "metaSortKey": 17,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Outra Pessoa\",\n  \"email\": \"maria@email.com\",\n  \"senha\": \"Senha12345\"\n}"
+      }
+    },
+    {
+      "_id": "req_18",
+      "_type": "request",
+      "parentId": "fld_erros",
+      "name": "404 - Usuário inexistente",
+      "method": "GET",
+      "url": "{{ _.base_url }}/usuario/999",
+      "metaSortKey": 18,
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "body": {}
+    },
+    {
+      "_id": "req_19",
+      "_type": "request",
+      "parentId": "fld_erros",
+      "name": "400 - Id que não é número",
+      "method": "GET",
+      "url": "{{ _.base_url }}/usuario/abc",
+      "metaSortKey": 19,
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "body": {}
+    },
+    {
+      "_id": "req_20",
+      "_type": "request",
+      "parentId": "fld_erros",
+      "name": "400 - Serviço com domínio e URL inválidos",
+      "method": "POST",
+      "url": "{{ _.base_url }}/servico",
+      "metaSortKey": 20,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"\",\n  \"dominioPrincipal\": \"github\",\n  \"urlPrincipal\": \"github.com\"\n}"
+      }
+    },
+    {
+      "_id": "req_21",
+      "_type": "request",
+      "parentId": "fld_erros",
+      "name": "400 - Credencial sem campos obrigatórios",
+      "method": "POST",
+      "url": "{{ _.base_url }}/credencial",
+      "metaSortKey": 21,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"idUsuario\": 1,\n  \"idServico\": 1,\n  \"titulo\": \"\",\n  \"login\": \"\",\n  \"senha\": \"\"\n}"
+      }
+    },
+    {
+      "_id": "req_22",
+      "_type": "request",
+      "parentId": "fld_erros",
+      "name": "404 - Credencial com usuário inexistente",
+      "method": "POST",
+      "url": "{{ _.base_url }}/credencial",
+      "metaSortKey": 22,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "authentication": {},
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"idUsuario\": 999,\n  \"idServico\": 1,\n  \"titulo\": \"Teste\",\n  \"login\": \"teste\",\n  \"senha\": \"senha123\"\n}"
+      }
+    },
+    {
+      "_id": "req_23",
+      "_type": "request",
+      "parentId": "fld_erros",
+      "name": "500 - Excluir usuário que tem credenciais",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/usuario/1",
+      "metaSortKey": 23,
+      "headers": [],
+      "parameters": [],
+      "authentication": {},
+      "body": {}
+    }
+  ]
+}
