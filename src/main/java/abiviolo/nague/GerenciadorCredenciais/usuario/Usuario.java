@@ -2,8 +2,6 @@ package abiviolo.nague.GerenciadorCredenciais.usuario;
 
 import java.time.LocalDateTime;
 
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Column;
@@ -30,7 +28,7 @@ public class Usuario {
 	public Usuario(DadosCadastroUsuario dados) {
 		this.nome = dados.nome();
 		this.email = dados.email();
-		this.senha = new BCryptPasswordEncoder().encode(dados.senha());
+		this.senha = dados.senha();
 		this.criadoEm = LocalDateTime.now();
 	}
 
@@ -42,7 +40,7 @@ public class Usuario {
 			this.email = dados.email();
 		}
 		if (dados.senha() != null) {
-			this.senha = new BCryptPasswordEncoder().encode(dados.senha());
+			this.senha = dados.senha();
 		}
 	}
 
@@ -57,10 +55,9 @@ public class Usuario {
 	@Column(nullable = false, unique = true, length = 150)
 	private String email;
 
-	// salva só o hash BCrypt da senha e nunca devolve no JSON
-	@JsonIgnore
+	@JsonIgnore // não devolve a senha no JSON
 	@ToString.Exclude
-	@Column(nullable = false, length = 60)
+	@Column(nullable = false, length = 64)
 	private String senha;
 
 	@Column(name = "criado_em")

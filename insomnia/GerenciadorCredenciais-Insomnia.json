@@ -33,7 +33,7 @@
       "parentId": "fld_usuario",
       "name": "Cadastrar usuário",
       "method": "POST",
-      "url": "{{ _.base_url }}/usuario",
+      "url": "http://localhost:8081/usuario",
       "metaSortKey": 1,
       "headers": [
         {
@@ -54,7 +54,7 @@
       "parentId": "fld_usuario",
       "name": "Listar usuários",
       "method": "GET",
-      "url": "{{ _.base_url }}/usuario",
+      "url": "http://localhost:8081/usuario",
       "metaSortKey": 2,
       "headers": [],
       "parameters": [],
@@ -67,7 +67,7 @@
       "parentId": "fld_usuario",
       "name": "Consultar usuário por id",
       "method": "GET",
-      "url": "{{ _.base_url }}/usuario/1",
+      "url": "http://localhost:8081/usuario/1",
       "metaSortKey": 3,
       "headers": [],
       "parameters": [],
@@ -80,7 +80,7 @@
       "parentId": "fld_usuario",
       "name": "Editar usuário",
       "method": "PUT",
-      "url": "{{ _.base_url }}/usuario/1",
+      "url": "http://localhost:8081/usuario/1",
       "metaSortKey": 4,
       "headers": [
         {
@@ -101,7 +101,7 @@
       "parentId": "fld_usuario",
       "name": "Excluir usuário",
       "method": "DELETE",
-      "url": "{{ _.base_url }}/usuario/1",
+      "url": "http://localhost:8081/usuario/1",
       "metaSortKey": 5,
       "headers": [],
       "parameters": [],
@@ -121,7 +121,7 @@
       "parentId": "fld_servico",
       "name": "Cadastrar serviço",
       "method": "POST",
-      "url": "{{ _.base_url }}/servico",
+      "url": "http://localhost:8081/servico",
       "metaSortKey": 6,
       "headers": [
         {
@@ -142,7 +142,7 @@
       "parentId": "fld_servico",
       "name": "Listar serviços",
       "method": "GET",
-      "url": "{{ _.base_url }}/servico",
+      "url": "http://localhost:8081/servico",
       "metaSortKey": 7,
       "headers": [],
       "parameters": [],
@@ -155,7 +155,7 @@
       "parentId": "fld_servico",
       "name": "Consultar serviço por id",
       "method": "GET",
-      "url": "{{ _.base_url }}/servico/1",
+      "url": "http://localhost:8081/servico/1",
       "metaSortKey": 8,
       "headers": [],
       "parameters": [],
@@ -168,7 +168,7 @@
       "parentId": "fld_servico",
       "name": "Editar serviço",
       "method": "PUT",
-      "url": "{{ _.base_url }}/servico/1",
+      "url": "http://localhost:8081/servico/1",
       "metaSortKey": 9,
       "headers": [
         {
@@ -189,7 +189,7 @@
       "parentId": "fld_servico",
       "name": "Excluir serviço",
       "method": "DELETE",
-      "url": "{{ _.base_url }}/servico/1",
+      "url": "http://localhost:8081/servico/1",
       "metaSortKey": 10,
       "headers": [],
       "parameters": [],
@@ -209,7 +209,7 @@
       "parentId": "fld_credencial",
       "name": "Cadastrar credencial",
       "method": "POST",
-      "url": "{{ _.base_url }}/credencial",
+      "url": "http://localhost:8081/credencial",
       "metaSortKey": 11,
       "headers": [
         {
@@ -230,7 +230,7 @@
       "parentId": "fld_credencial",
       "name": "Listar credenciais",
       "method": "GET",
-      "url": "{{ _.base_url }}/credencial",
+      "url": "http://localhost:8081/credencial",
       "metaSortKey": 12,
       "headers": [],
       "parameters": [],
@@ -243,7 +243,7 @@
       "parentId": "fld_credencial",
       "name": "Consultar credencial por id",
       "method": "GET",
-      "url": "{{ _.base_url }}/credencial/1",
+      "url": "http://localhost:8081/credencial/1",
       "metaSortKey": 13,
       "headers": [],
       "parameters": [],
@@ -256,7 +256,7 @@
       "parentId": "fld_credencial",
       "name": "Editar credencial",
       "method": "PUT",
-      "url": "{{ _.base_url }}/credencial/1",
+      "url": "http://localhost:8081/credencial/1",
       "metaSortKey": 14,
       "headers": [
         {
@@ -277,7 +277,7 @@
       "parentId": "fld_credencial",
       "name": "Excluir credencial",
       "method": "DELETE",
-      "url": "{{ _.base_url }}/credencial/1",
+      "url": "http://localhost:8081/credencial/1",
       "metaSortKey": 15,
       "headers": [],
       "parameters": [],
@@ -297,7 +297,7 @@
       "parentId": "fld_erros",
       "name": "400 - Usuário com campos inválidos",
       "method": "POST",
-      "url": "{{ _.base_url }}/usuario",
+      "url": "http://localhost:8081/usuario",
       "metaSortKey": 16,
       "headers": [
         {
@@ -318,7 +318,7 @@
       "parentId": "fld_erros",
       "name": "500 - Usuário com email repetido",
       "method": "POST",
-      "url": "{{ _.base_url }}/usuario",
+      "url": "http://localhost:8081/usuario",
       "metaSortKey": 17,
       "headers": [
         {
@@ -339,7 +339,7 @@
       "parentId": "fld_erros",
       "name": "404 - Usuário inexistente",
       "method": "GET",
-      "url": "{{ _.base_url }}/usuario/999",
+      "url": "http://localhost:8081/usuario/999",
       "metaSortKey": 18,
       "headers": [],
       "parameters": [],
@@ -352,7 +352,7 @@
       "parentId": "fld_erros",
       "name": "400 - Id que não é número",
       "method": "GET",
-      "url": "{{ _.base_url }}/usuario/abc",
+      "url": "http://localhost:8081/usuario/abc",
       "metaSortKey": 19,
       "headers": [],
       "parameters": [],
@@ -365,7 +365,7 @@
       "parentId": "fld_erros",
       "name": "400 - Serviço com domínio e URL inválidos",
       "method": "POST",
-      "url": "{{ _.base_url }}/servico",
+      "url": "http://localhost:8081/servico",
       "metaSortKey": 20,
       "headers": [
         {
@@ -386,7 +386,7 @@
       "parentId": "fld_erros",
       "name": "400 - Credencial sem campos obrigatórios",
       "method": "POST",
-      "url": "{{ _.base_url }}/credencial",
+      "url": "http://localhost:8081/credencial",
       "metaSortKey": 21,
       "headers": [
         {
@@ -407,7 +407,7 @@
       "parentId": "fld_erros",
       "name": "404 - Credencial com usuário inexistente",
       "method": "POST",
-      "url": "{{ _.base_url }}/credencial",
+      "url": "http://localhost:8081/credencial",
       "metaSortKey": 22,
       "headers": [
         {
@@ -428,7 +428,7 @@
       "parentId": "fld_erros",
       "name": "500 - Excluir usuário que tem credenciais",
       "method": "DELETE",
-      "url": "{{ _.base_url }}/usuario/1",
+      "url": "http://localhost:8081/usuario/1",
       "metaSortKey": 23,
       "headers": [],
       "parameters": [],

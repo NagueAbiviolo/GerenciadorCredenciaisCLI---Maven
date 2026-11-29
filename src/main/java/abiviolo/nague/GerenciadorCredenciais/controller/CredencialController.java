@@ -4,7 +4,6 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -41,14 +40,13 @@ public class CredencialController {
 
 	@PostMapping
 	@Transactional
-	public ResponseEntity<Credencial> cadastrar(@RequestBody @Valid DadosCadastroCredencial dados) {
+	public void cadastrar(@RequestBody @Valid DadosCadastroCredencial dados) {
 		// busca o usuário e o serviço donos da credencial (404 se não existirem)
 		Usuario usuario = this.usuarioRepository.findById(dados.idUsuario())
 				.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuário " + dados.idUsuario() + " não encontrado."));
 		Servico servico = buscarServico(dados.idServico());
 
-		Credencial c = this.repository.save(new Credencial(dados, usuario, servico));
-		return ResponseEntity.status(HttpStatus.CREATED).body(c);
+		this.repository.save(new Credencial(dados, usuario, servico));
 	}
 
 	@GetMapping
@@ -72,9 +70,8 @@ public class CredencialController {
 
 	@DeleteMapping("/{id}")
 	@Transactional
-	public ResponseEntity<Void> excluir(@PathVariable Integer id) {
+	public void excluir(@PathVariable Integer id) {
 		this.repository.delete(buscar(id));
-		return ResponseEntity.noContent().build();
 	}
 
 	private Credencial buscar(Integer id) {

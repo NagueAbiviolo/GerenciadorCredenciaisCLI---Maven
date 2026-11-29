@@ -2,7 +2,6 @@ package abiviolo.nague.GerenciadorCredenciais.usuario;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 public record DadosCadastroUsuario(
@@ -17,8 +16,6 @@ public record DadosCadastroUsuario(
 
 		@NotBlank(message = "A senha deve ser informada.")
 		@Size(min = 8, max = 64, message = "A senha deve ter entre 8 e 64 caracteres.")
-		@Pattern(regexp = "^(?=.*[A-Za-z])(?=.*\\d).+$",
-				message = "A senha deve conter pelo menos uma letra e um número.")
 		String senha) {
 
 }

@@ -4,7 +4,6 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -31,9 +30,8 @@ public class ServicoController {
 
 	@PostMapping
 	@Transactional
-	public ResponseEntity<Servico> cadastrar(@RequestBody @Valid DadosCadastroServico dados) {
-		Servico s = this.repository.save(new Servico(dados));
-		return ResponseEntity.status(HttpStatus.CREATED).body(s);
+	public void cadastrar(@RequestBody @Valid DadosCadastroServico dados) {
+		this.repository.save(new Servico(dados));
 	}
 
 	@GetMapping
@@ -56,10 +54,9 @@ public class ServicoController {
 
 	@DeleteMapping("/{id}")
 	@Transactional
-	public ResponseEntity<Void> excluir(@PathVariable Integer id) {
+	public void excluir(@PathVariable Integer id) {
 		this.repository.delete(buscar(id));
 		this.repository.flush();
-		return ResponseEntity.noContent().build();
 	}
 
 	private Servico buscar(Integer id) {
