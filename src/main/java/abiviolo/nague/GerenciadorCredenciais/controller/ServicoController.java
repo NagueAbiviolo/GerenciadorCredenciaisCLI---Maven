@@ -49,14 +49,13 @@ public class ServicoController {
 	public Servico editar(@PathVariable Integer id, @RequestBody @Valid DadosAtualizacaoServico dados) {
 		Servico s = buscar(id);
 		s.atualizar(dados);
-		return this.repository.saveAndFlush(s);
+		return this.repository.save(s);
 	}
 
 	@DeleteMapping("/{id}")
 	@Transactional
 	public void excluir(@PathVariable Integer id) {
 		this.repository.delete(buscar(id));
-		this.repository.flush();
 	}
 
 	private Servico buscar(Integer id) {

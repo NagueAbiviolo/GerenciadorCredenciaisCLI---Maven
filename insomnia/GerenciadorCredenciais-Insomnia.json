@@ -313,40 +313,6 @@
       }
     },
     {
-      "_id": "req_17",
-      "_type": "request",
-      "parentId": "fld_erros",
-      "name": "500 - Usuário com email repetido",
-      "method": "POST",
-      "url": "http://localhost:8081/usuario",
-      "metaSortKey": 17,
-      "headers": [
-        {
-          "name": "Content-Type",
-          "value": "application/json"
-        }
-      ],
-      "parameters": [],
-      "authentication": {},
-      "body": {
-        "mimeType": "application/json",
-        "text": "{\n  \"nome\": \"Outra Pessoa\",\n  \"email\": \"maria@email.com\",\n  \"senha\": \"Senha12345\"\n}"
-      }
-    },
-    {
-      "_id": "req_18",
-      "_type": "request",
-      "parentId": "fld_erros",
-      "name": "404 - Usuário inexistente",
-      "method": "GET",
-      "url": "http://localhost:8081/usuario/999",
-      "metaSortKey": 18,
-      "headers": [],
-      "parameters": [],
-      "authentication": {},
-      "body": {}
-    },
-    {
       "_id": "req_19",
       "_type": "request",
       "parentId": "fld_erros",
@@ -400,40 +366,6 @@
         "mimeType": "application/json",
         "text": "{\n  \"idUsuario\": 1,\n  \"idServico\": 1,\n  \"titulo\": \"\",\n  \"login\": \"\",\n  \"senha\": \"\"\n}"
       }
-    },
-    {
-      "_id": "req_22",
-      "_type": "request",
-      "parentId": "fld_erros",
-      "name": "404 - Credencial com usuário inexistente",
-      "method": "POST",
-      "url": "http://localhost:8081/credencial",
-      "metaSortKey": 22,
-      "headers": [
-        {
-          "name": "Content-Type",
-          "value": "application/json"
-        }
-      ],
-      "parameters": [],
-      "authentication": {},
-      "body": {
-        "mimeType": "application/json",
-        "text": "{\n  \"idUsuario\": 999,\n  \"idServico\": 1,\n  \"titulo\": \"Teste\",\n  \"login\": \"teste\",\n  \"senha\": \"senha123\"\n}"
-      }
-    },
-    {
-      "_id": "req_23",
-      "_type": "request",
-      "parentId": "fld_erros",
-      "name": "500 - Excluir usuário que tem credenciais",
-      "method": "DELETE",
-      "url": "http://localhost:8081/usuario/1",
-      "metaSortKey": 23,
-      "headers": [],
-      "parameters": [],
-      "authentication": {},
-      "body": {}
     }
   ]
 }

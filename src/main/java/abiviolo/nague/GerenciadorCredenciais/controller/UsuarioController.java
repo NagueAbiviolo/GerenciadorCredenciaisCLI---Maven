@@ -49,14 +49,13 @@ public class UsuarioController {
 	public Usuario editar(@PathVariable Integer id, @RequestBody @Valid DadosAtualizacaoUsuario dados) {
 		Usuario u = buscar(id);
 		u.atualizar(dados);
-		return this.repository.saveAndFlush(u);
+		return this.repository.save(u);
 	}
 
 	@DeleteMapping("/{id}")
 	@Transactional
 	public void excluir(@PathVariable Integer id) {
 		this.repository.delete(buscar(id));
-		this.repository.flush();
 	}
 
 	private Usuario buscar(Integer id) {

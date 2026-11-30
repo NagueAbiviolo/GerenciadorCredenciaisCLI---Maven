@@ -65,7 +65,7 @@ public class CredencialController {
 		Credencial c = buscar(id);
 		Servico servico = dados.idServico() != null ? buscarServico(dados.idServico()) : null;
 		c.atualizar(dados, servico);
-		return this.repository.saveAndFlush(c);
+		return this.repository.save(c);
 	}
 
 	@DeleteMapping("/{id}")
